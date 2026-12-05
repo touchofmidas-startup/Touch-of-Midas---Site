@@ -1,0 +1,49 @@
+{
+  "name": "Mensagem",
+  "type": "object",
+  "properties": {
+    "nome": {
+      "type": "string",
+      "description": "Nome de quem entrou em contato"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "E-mail para retorno"
+    },
+    "mensagem": {
+      "type": "string",
+      "description": "Problema ou ideia enviada para o grupo"
+    }
+  },
+  "required": [
+    "nome",
+    "email",
+    "mensagem"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
