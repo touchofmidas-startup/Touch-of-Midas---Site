@@ -1,39 +1,96 @@
-# Base44 App — TanStack Start
+# TOUCH OF MIDAS — Munttron Intelligence Infrastructure
 
-A full-stack Base44 app: [TanStack Start](https://tanstack.com/start) (React 19, plain JavaScript) with file-based routes, server functions and server routes, server-rendered and hosted by Base44.
+A proprietary technology ecosystem developed by **Touch of Midas (TH)**, focused on innovation, artificial intelligence, intelligent systems and scalable digital solutions.
 
-## What is in the starter
+The TH infrastructure integrates proprietary technologies, intelligent applications and modular systems, with **Munttron** serving as the intelligence core of the ecosystem.
 
-| Route | File |
+## What is in the TH ecosystem
+
+| Component | Description |
 | --- | --- |
-| `/` | `src/routes/index.jsx` — a placeholder home page, replaced by the app's own |
+| Touch of Midas | Central innovation and venture development ecosystem |
+| Munttron | Proprietary artificial intelligence and intelligence core |
+| TH Infrastructure | Technological foundation connecting internal systems and applications |
+| TH Applications | Digital products and solutions developed within the ecosystem |
+| Ventures | Independent business initiatives created and developed through TH |
 
-## Run locally
+## Core Architecture
 
-```bash
-npm ci
-base44 login   # one-time per machine
-base44 link    # one-time per clone
-base44 dev     # local backend + app together
-```
+The Touch of Midas infrastructure is organized into interconnected technological layers:
 
-## Build and publish
+- **TH Core** — Central organizational and technological foundation responsible for the ecosystem's architecture and integration.
+- **Munttron Intelligence** — Proprietary intelligence core designed to power AI capabilities, data processing, intelligent automation and decision-support systems.
+- **Application Layer** — Digital interfaces, platforms and products developed within the TH ecosystem.
+- **Venture Layer** — Independent ventures and business solutions created from opportunities identified and developed by Touch of Midas.
+- **Integration Layer** — Communication and interoperability between internal applications, intelligent systems and technological services.
 
-```bash
-npm run build         # -> dist/client (assets) + dist/server (the Worker)
-base44 deploy         # or publish from the Base44 builder
-```
+## How the TH infrastructure works
 
-There is no `index.html`: the HTML document is rendered on the server from `src/routes/__root.jsx`. The build runs through the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/), so dev and build both execute server code in `workerd`.
+- **Touch of Midas** coordinates the innovation ecosystem, technological development and venture creation.
+- **Munttron** represents the intelligence layer, designed to centralize and support artificial intelligence capabilities across TH products and systems.
+- **Applications** operate as independent digital solutions while remaining part of the broader TH ecosystem.
+- **Server functions** provide the application backend logic, processing operations and communication between system components.
+- **Server routes** handle HTTP requests and external integrations, including webhooks and other system-to-system communication.
+- **Server-only modules** isolate sensitive operations and internal logic from client-side execution.
+- **Authentication and authorization** establish access boundaries and protect private resources.
+- **AI integration** connects application-level intelligence capabilities to the Munttron ecosystem.
+- **Data architecture** supports communication, processing and organization of information across TH systems.
+- **Security** is treated as a fundamental requirement across all infrastructure layers.
 
-## How the pieces fit
+## Development Philosophy
 
-- **Pages** are files in `src/routes/`. A route's `loader` runs on the server for a document request and in the browser for a client navigation; `Route.useLoaderData()` gives the component the resolved data.
-- **Server functions** (in `src/lib/server-fns.js`, created with the first one) are RPCs created with `createServerFn`. `src/start.js` runs every one of them through `authMiddleware`, which sends the visitor's token along, so `context.getBase44()` returns a client acting as that visitor and entity access rules apply. `context.getBase44().asServiceRole` bypasses them, so use it only after authenticating the caller (`.middleware([requireUser])`) and checking they may access the records involved: server functions and server routes are public endpoints anyone can call with any input. See **Server Security** in `AGENTS.md`. Call it only in handlers that need Base44: it reads the platform headers, and a handler that never calls it works without them.
-- **Secrets** are read in server code with `import { secrets } from "base44:runtime"` → `secrets.get("NAME")`, inside a handler. Never `process.env`.
-- **Server routes** (`src/routes/api/*.js`) are raw HTTP endpoints for URLs something other than the app's own code requests (webhooks, downloads, feeds); the app's pages call server functions. `src/start.js` runs every request through `base44RequestMiddleware`, so their `server.handlers` receive the same `context.getBase44()` (`({ request, params, context }) => …`).
-- **Server-only code** lives in `*.server.js` files (TanStack refuses to bundle them for the browser).
-- **Auth** is resolved client-side after hydration (`useAuth()`); the server is anonymous on a document request, so give per-user pages `ssr: false`.
-- **Sign-in and gated pages** are not wired in the starter: `src/components/auth/` holds the pages (login, register, password reset, MCP consent) and a login gate for `src/routes/_authed/`, to add when the app needs them. See **Adding Authentication** in `AGENTS.md`.
-- **AI**: TanStack AI is installed and runs on the Base44 AI gateway, with no API key and usage billed to the app's AI credits. `gatewayModel(context.getBase44())` in `src/lib/ai.server.js` builds the adapter; `AGENTS.md` has a streaming chat example (a server function plus `useChat`).
-- **Caching**: the platform caches only what a route opts into via `headers()` (`Cache-Control: public, s-maxage=…`). Everything else is served fresh.
+The TH ecosystem follows a development philosophy based on four fundamental principles:
+
+| Principle | Purpose |
+| --- | --- |
+| Observe | Identify problems, needs and opportunities |
+| Isolate | Understand the problem and define the opportunity |
+| Build | Develop the technology and the solution |
+| Prove | Validate the solution and demonstrate its value |
+
+## Munttron — Intelligence Behind Innovation
+
+Munttron is the proprietary intelligence initiative of Touch of Midas.
+
+Its strategic role is to become the intelligence foundation supporting the ecosystem's technological evolution.
+
+Its intended capabilities include:
+
+- Artificial intelligence integration.
+- Intelligent automation.
+- Data analysis and processing.
+- Contextual intelligence.
+- Communication between applications and systems.
+- Support for the development of new technological products.
+- Shared intelligence capabilities across TH ventures.
+
+## Security and Infrastructure Principles
+
+The Touch of Midas infrastructure is guided by the following principles:
+
+- Proprietary technological development.
+- Modular and scalable architecture.
+- Secure communication between systems.
+- Controlled access to internal resources.
+- Protection of sensitive information.
+- Separation of application and server responsibilities.
+- Reliability and maintainability.
+- Technological independence.
+
+## The Touch of Midas Vision
+
+Touch of Midas is built around the belief that innovation should generate tangible value.
+
+We identify problems, transform opportunities into solutions and develop ventures capable of creating lasting impact.
+
+Munttron represents the intelligence behind this mission, while TH provides the vision, structure and direction.
+
+---
+
+# TOUCH OF MIDAS
+
+**Innovation · Technology · Intelligence**
+
+*Transforming Ideas Into Gold.*
+
+**Powered by TH. Driven by Munttron.**
