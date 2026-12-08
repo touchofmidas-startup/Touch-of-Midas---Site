@@ -33,16 +33,15 @@ export default defineConfig({
       build: { sourcemap: true, rolldownOptions: { output: { sourcemapExcludeSources: true } } },
     },
   },
-  plugins: [
-    base44({
-      hmrNotifier: true,
-      navigationNotifier: true,
-      analyticsTracker: true,
-      visualEditAgent: true,
-    }),
-    // No inspector: a restarted dev server would race the old one for port 9229 and crash.
-    cloudflare({ viteEnvironment: { name: "ssr" }, inspectorPort: false }),
-    tanstackStart({ srcDirectory: "src" }),
-    react(),
-  ],
+plugins: [
+  cloudflare({ viteEnvironment: { name: "ssr" }, inspectorPort: false }),
+  base44({
+    hmrNotifier: true,
+    navigationNotifier: true,
+    analyticsTracker: true,
+    visualEditAgent: true,
+  }),
+  tanstackStart({ srcDirectory: "src" }),
+  react(),
+],
 });
