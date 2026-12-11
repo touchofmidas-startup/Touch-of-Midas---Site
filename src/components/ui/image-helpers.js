@@ -1,5 +1,4 @@
 const WIX_MEDIA_HOSTS = {
-  "media.base44.com": "/images/public/",
   "static.wixstatic.com": "/media/",
 }
 
@@ -23,15 +22,7 @@ export function splitImageProps(props) {
   return { wrapperProps, imageProps }
 }
 
-export function getImagePreviewClassName(className, currentClassName, baselineClassName) {
-  const sourceClasses = new Set((className || "").split(/\s+/))
-  const baselineClasses = new Set(baselineClassName.split(/\s+/))
-  return currentClassName.split(/\s+/).filter((token) =>
-    !["inline-block", "relative"].includes(token) || !baselineClasses.has(token) || sourceClasses.has(token)
-  ).join(" ")
-}
-
-/** Returns transform metadata only for canonical public Wix image URLs. */
+/** Retorna metadados de transformação para URLs públicas e canônicas do Wix. */
 export function parseWixMediaUrl(src) {
   try {
     const url = new URL(src)
@@ -80,7 +71,7 @@ export function buildTransformUrl(
         : "al_c"
     )
   }
-  // Preserve GIF delivery; negotiate AVIF/WebP for other images via Accept.
+  // Preserva GIF e permite negociação de AVIF/WebP para os demais formatos.
   const encoding = /\.gif$/i.test(filename) ? "enc_webp" : "enc_auto"
   params.push(`q_${quality}`, "usm_0.66_1.00_0.01", encoding, "quality_auto")
   return `${baseUrl}/v1/${crop ? "fill" : "fit"}/${params.join(",")}/${filename}`
