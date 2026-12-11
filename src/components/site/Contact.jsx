@@ -1,7 +1,7 @@
 // SEÇÃO DE CONTATO
-// Formulário que salva a mensagem na entidade "Mensagem" do banco.
+// Formulário público que envia a mensagem pelo EmailJS.
 // Textos e rótulos em src/data/content.js → "contact".
-// Fluxo: idle (formulário) → sending (enviando) → done (mensagem de sucesso).
+// Fluxo: idle (formulário) → sending (enviando) → done (mensagem de sucesso) ou error.
 
 import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
