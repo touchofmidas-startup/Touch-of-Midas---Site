@@ -70,7 +70,9 @@ export default function Header() {
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
-          aria-label="Abrir menu"
+          aria-label={open ? "Fechar menu" : "Abrir menu"}
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
           className="text-foreground transition-colors hover:text-primary md:hidden"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -78,8 +80,8 @@ export default function Header() {
       </div>
 
       {open && (
-        <div className="border-t border-border/60 bg-background px-6 py-4 md:hidden">
-          <nav className="flex flex-col gap-4">
+        <div id="mobile-navigation" className="border-t border-border/60 bg-background px-6 py-4 md:hidden">
+          <nav aria-label="Navegação principal para dispositivos móveis" className="flex flex-col gap-4">
             {nav.map((link) => (
               <a
                 key={link.href}
