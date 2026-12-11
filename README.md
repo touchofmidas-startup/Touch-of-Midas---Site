@@ -1,96 +1,69 @@
-# TOUCH OF MIDAS — Munttron Intelligence Infrastructure
+# Touch of Midas — Site
 
-A proprietary technology ecosystem developed by **Touch of Midas (TH)**, focused on innovation, artificial intelligence, intelligent systems and scalable digital solutions.
+Site institucional público da Touch of Midas.
 
-The TH infrastructure integrates proprietary technologies, intelligent applications and modular systems, with **Munttron** serving as the intelligence core of the ecosystem.
+## Sobre o projeto
 
-## What is in the TH ecosystem
+A página apresenta o ecossistema Touch of Midas, suas ventures, a iniciativa Munttron, sua tese e seu método de trabalho.
 
-| Component | Description |
-| --- | --- |
-| Touch of Midas | Central innovation and venture development ecosystem |
-| Munttron | Proprietary artificial intelligence and intelligence core |
-| TH Infrastructure | Technological foundation connecting internal systems and applications |
-| TH Applications | Digital products and solutions developed within the ecosystem |
-| Ventures | Independent business initiatives created and developed through TH |
+O site é público e não possui login, cadastro ou área autenticada.
 
-## Core Architecture
+## Tecnologias
 
-The Touch of Midas infrastructure is organized into interconnected technological layers:
+- React
+- TanStack Start e TanStack Router
+- Vite
+- Tailwind CSS
+- Cloudflare Workers
+- EmailJS para o formulário de contato
 
-- **TH Core** — Central organizational and technological foundation responsible for the ecosystem's architecture and integration.
-- **Munttron Intelligence** — Proprietary intelligence core designed to power AI capabilities, data processing, intelligent automation and decision-support systems.
-- **Application Layer** — Digital interfaces, platforms and products developed within the TH ecosystem.
-- **Venture Layer** — Independent ventures and business solutions created from opportunities identified and developed by Touch of Midas.
-- **Integration Layer** — Communication and interoperability between internal applications, intelligent systems and technological services.
+## Requisitos
 
-## How the TH infrastructure works
+- Node.js 22 ou compatível com a versão usada no CI
+- npm
 
-- **Touch of Midas** coordinates the innovation ecosystem, technological development and venture creation.
-- **Munttron** represents the intelligence layer, designed to centralize and support artificial intelligence capabilities across TH products and systems.
-- **Applications** operate as independent digital solutions while remaining part of the broader TH ecosystem.
-- **Server functions** provide the application backend logic, processing operations and communication between system components.
-- **Server routes** handle HTTP requests and external integrations, including webhooks and other system-to-system communication.
-- **Server-only modules** isolate sensitive operations and internal logic from client-side execution.
-- **Public access** — The website is open to visitors and does not require accounts or login.
-- **AI integration** connects application-level intelligence capabilities to the Munttron ecosystem.
-- **Data architecture** supports communication, processing and organization of information across TH systems.
-- **Security** is treated as a fundamental requirement across all infrastructure layers.
+## Desenvolvimento local
 
-## Development Philosophy
+Instale as dependências:
 
-The TH ecosystem follows a development philosophy based on four fundamental principles:
+```bash
+npm ci
+```
 
-| Principle | Purpose |
-| --- | --- |
-| Observe | Identify problems, needs and opportunities |
-| Isolate | Understand the problem and define the opportunity |
-| Build | Develop the technology and the solution |
-| Prove | Validate the solution and demonstrate its value |
+Inicie o servidor de desenvolvimento:
 
-## Munttron — Intelligence Behind Innovation
+```bash
+npm run dev
+```
 
-Munttron is the proprietary intelligence initiative of Touch of Midas.
+## Build de produção
 
-Its strategic role is to become the intelligence foundation supporting the ecosystem's technological evolution.
+```bash
+npm run build
+```
 
-Its intended capabilities include:
+## Publicação na Cloudflare
 
-- Artificial intelligence integration.
-- Intelligent automation.
-- Data analysis and processing.
-- Contextual intelligence.
-- Communication between applications and systems.
-- Support for the development of new technological products.
-- Shared intelligence capabilities across TH ventures.
+A configuração do Worker está em `wrangler.jsonc`. Para publicar usando uma conta Cloudflare autenticada no Wrangler:
 
-## Security and Infrastructure Principles
+```bash
+npx wrangler deploy
+```
 
-The Touch of Midas infrastructure is guided by the following principles:
+O script `npm run deploy` executa o build e, em seguida, o deploy.
 
-- Proprietary technological development.
-- Modular and scalable architecture.
-- Secure communication between systems.
-- Controlled access to internal resources.
-- Protection of sensitive information.
-- Separation of application and server responsibilities.
-- Reliability and maintainability.
-- Technological independence.
+## Formulário de contato
 
-## The Touch of Midas Vision
+O formulário usa EmailJS no navegador. Os identificadores do serviço, template e chave pública estão configurados em `src/components/site/Contact.jsx`.
 
-Touch of Midas is built around the belief that innovation should generate tangible value.
+Para o envio funcionar, o serviço e o template correspondentes precisam permanecer ativos e configurados no painel do EmailJS. A chave usada no navegador é uma chave pública; não coloque chaves privadas ou tokens de conta no código.
 
-We identify problems, transform opportunities into solutions and develop ventures capable of creating lasting impact.
+## Integração contínua
 
-Munttron represents the intelligence behind this mission, while TH provides the vision, structure and direction.
+O GitHub Actions executa `npm ci` e `npm run build` em pushes e pull requests direcionados à branch `main`.
+
+O workflow valida a compilação; ele não realiza o deploy na Cloudflare.
 
 ---
 
-# TOUCH OF MIDAS
-
-**Innovation · Technology · Intelligence**
-
-*Transforming Ideas Into Gold.*
-
-**Powered by TH. Driven by Munttron.**
+**Touch of Midas — Innovation · Technology · Intelligence**
