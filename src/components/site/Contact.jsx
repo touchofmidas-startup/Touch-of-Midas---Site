@@ -5,13 +5,16 @@
 
 import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import emailjs from "@emailjs/browser";
 import { content } from "@/data/content";
 import Reveal from "@/components/site/Reveal";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 
+const EMAILJS_SERVICE_ID = "service_8092jk8";
+const EMAILJS_TEMPLATE_ID = "template_e0wbvll";
+const EMAILJS_PUBLIC_KEY = "XmXRzhe2Dkl-Vd9yS";
 const { contact } = content;
 const { form: labels } = contact;
 const emptyForm = { nome: "", email: "", mensagem: "" };
@@ -28,18 +31,32 @@ export default function Contact() {
     setForm({ ...form, [field]: event.target.value });
 
   async function handleSubmit(event) {
-    event.preventDefault();
-    setStatus("sending");
-    setError("");
-    try {
-      await base44.entities.Mensagem.create(form);
-      setForm(emptyForm);
-      setStatus("done");
-    } catch (err) {
-      setStatus("error");
-      setError(labels.error);
-    }
+  event.preventDefault();
+  setStatus("sending");
+  setError("");
+
+  try {
+    await emailjs.send(
+      EMAILJS_SERVICE_ID,
+      EMAILJS_TEMPLATE_ID,
+      {
+        nome: form.nome,
+        email: form.email,
+        mensagem: form.mensagem,
+      },
+      {
+        publicKey: EMAILJS_PUBLIC_KEY,
+      }
+    );
+
+    setForm(emptyForm);
+    setStatus("done");
+  } catch (err) {
+    console.error("Erro ao enviar contato:", err);
+    setStatus("error");
+    setError(labels.error);
   }
+}
 
   return (
     <section id="contato" className="relative border-b border-border/60">
