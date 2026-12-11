@@ -32,7 +32,7 @@ The Touch of Midas infrastructure is organized into interconnected technological
 - **Server functions** provide the application backend logic, processing operations and communication between system components.
 - **Server routes** handle HTTP requests and external integrations, including webhooks and other system-to-system communication.
 - **Server-only modules** isolate sensitive operations and internal logic from client-side execution.
-- **Authentication and authorization** establish access boundaries and protect private resources.
+- **Public access** — The website is open to visitors and does not require accounts or login.
 - **AI integration** connects application-level intelligence capabilities to the Munttron ecosystem.
 - **Data architecture** supports communication, processing and organization of information across TH systems.
 - **Security** is treated as a fundamental requirement across all infrastructure layers.
